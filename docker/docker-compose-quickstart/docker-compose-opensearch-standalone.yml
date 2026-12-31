@@ -40,7 +40,7 @@ services:
       # Mount directory for persistent storage (configurable via .env)
       - ${DOCKER_VOLUMES_PATH:-./docker-volumes}/opensearch:/usr/share/opensearch/data
     ports:
-      - "9200:9200"
+      - "19200:9200"
       - "9600:9600"  # Performance analyzer
     networks:
       - opensearch-net

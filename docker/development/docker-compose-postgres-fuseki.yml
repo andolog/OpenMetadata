@@ -75,7 +75,7 @@ services:
       - 9200
       - 9300
     ports:
-      - "9200:9200"
+      - "19200:9200"
       - "9300:9300"
     healthcheck:
       test: "curl -s http://localhost:9200/_cluster/health?pretty | grep status | grep -qE 'green|yellow' || exit 1"
@@ -596,7 +596,7 @@ services:
     expose:
       - 8080
     ports:
-      - "8080:8080"
+      - "18080:8080"
     networks:
       - local_app_net
     volumes:

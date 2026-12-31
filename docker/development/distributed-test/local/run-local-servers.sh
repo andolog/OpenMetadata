@@ -44,7 +44,7 @@ echo ""
 
 # Check if dependencies are running
 echo "Checking dependencies..."
-if ! curl -s http://localhost:3306 >/dev/null 2>&1; then
+if ! curl -s http://localhost:${MYSQL_PORT:-13306} >/dev/null 2>&1; then
     if ! docker ps | grep -q distributed_test_mysql; then
         echo "MySQL not running. Starting dependencies..."
         cd "$SCRIPT_DIR"
@@ -57,7 +57,7 @@ if ! curl -s http://localhost:3306 >/dev/null 2>&1; then
     fi
 fi
 
-if ! curl -s http://localhost:9200 >/dev/null 2>&1; then
+if ! curl -s http://localhost:${OPENSEARCH_PORT:-19200} >/dev/null 2>&1; then
     echo "OpenSearch not running. Please start dependencies first:"
     echo "  cd $SCRIPT_DIR && docker compose -f docker-compose-deps.yml up -d"
     exit 1

@@ -35,7 +35,7 @@ services:
       --sort_buffer_size=10M
       --max_connections=500
     ports:
-      - "${MYSQL_PORT:-3306}:3306"
+      - "${MYSQL_PORT:-13306}:3306"
     networks:
       - distributed-test-net
     healthcheck:
@@ -57,7 +57,7 @@ services:
       - plugins.security.disabled=true
       - "OPENSEARCH_JAVA_OPTS=${OPENSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}"
     ports:
-      - "${OPENSEARCH_PORT:-9200}:9200"
+      - "${OPENSEARCH_PORT:-19200}:9200"
       - "9600:9600"
     networks:
       - distributed-test-net

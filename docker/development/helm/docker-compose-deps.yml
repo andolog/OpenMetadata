@@ -62,7 +62,7 @@ services:
         soft: 65536
         hard: 65536
     ports:
-      - "9200:9200"
+      - "19200:9200"
       - "9300:9300"
     networks:
       - openmetadata_network

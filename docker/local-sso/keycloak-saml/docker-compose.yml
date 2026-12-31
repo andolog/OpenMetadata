@@ -14,10 +14,10 @@ services:
       # KC_HOSTNAME pins the frontchannel URLs and the issuer to the address the
       # browser uses; BACKCHANNEL_DYNAMIC lets token/JWKS follow the requesting
       # host so the containerised OM can reach them by container name.
-      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
+      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME:-http://localhost:18081}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
     ports:
-      - '${KEYCLOAK_SAML_PORT:-8080}:8080'
+      - '${KEYCLOAK_SAML_PORT:-18081}:8080'
     volumes:
       - ./realms:/opt/keycloak/data/import:ro
     healthcheck:
